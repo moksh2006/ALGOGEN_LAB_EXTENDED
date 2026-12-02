@@ -1,42 +1,52 @@
-# Algogen Project Overview
+# AlgoGen — Extended Repository
 
-## Quick Start
+This repository preserves the original AlgoGen implementation and adds separate modules for DP generation and algorithm visualization.
+
+## Structure
+
+```text
+.
+├── run_pipeline.py
+├── renderer/                 # Previous rendering pipeline
+├── eval/                     # Previous evaluation code
+├── toolmaker/                # Previous tool-making component
+├── prompt/                   # Previous prompts/specifications
+├── example/                  # Previous input examples
+├── outputs/                  # Existing generated outputs
+├── video/                    # Existing rendered videos
+├── engine/
+│   └── dpgen/                # NEW: DP generation engine
+└── algoviz/                  # NEW: algorithm visualization package
+```
+
+## Previous work — preserved
+
+The existing root pipeline, renderer, evaluation modules, toolmaker, prompt assets, examples, outputs, and videos remain in their original locations. They have not been moved or replaced.
+
+## New additions
+
+- **`engine/dpgen/`** — analysis, cataloguing, C++ code generation, DP tracing, explanations, PDF references, pipeline orchestration, repair, execution, sandboxing, and VTA support.
+- **`algoviz/`** — visualization library, expression utilities, pipeline integration, engine-path handling, storyboards, tracing, primitives, instrumentation, scenes, rendering, textbook support, and CLI entry point.
+
+## Quick start — existing pipeline
 
 ```bash
 conda create -n algogen python=3.10
-cd Algogen
 conda activate algogen
 python -m pip install -r requirements.txt
-conda install -c conda-forge -y cairo pango pkg-config ffmpeg
-conda install -c conda-forge -y glib
-export SILICONFLOW_API_KEY="sk-yourtoken"
 python run_pipeline.py
 ```
 
-Notes:
-- Recommended: Python 3.10, Manim 0.18.1.
-- You need a SiliconFlow (硅基流动) API key and set `SILICONFLOW_API_KEY` in your environment.
-- Manim may require system-level dependencies (e.g., `ffmpeg`, `cairo`, `pango`, and a LaTeX distribution if you render formulas).
-
-Verification:
+The existing pipeline may require a SiliconFlow API key and Manim system dependencies. Supply credentials through environment variables; never commit real keys. Example:
 
 ```bash
-python -c "import jsonschema; import cairo; import manimpango; print('ok')"
+export SILICONFLOW_API_KEY="YOUR_API_KEY"
 ```
 
-## Example Output Layout
+## Extension notes
 
-Using `Algogen/example/array_leetcode_204_seed_01.txt` as an example, after running the pipeline you should get:
+The new packages are kept separate to make the boundary between previous work and new work clear. Adding these modules does not automatically wire every new workflow into `run_pipeline.py`; verify each module's dependencies and integration points before running it.
 
-```text
-Algogen/
-  outputs/
-    CASE/
-      array_leetcode_204_seed_01/
-        tracker.py
-        trace.json
-        trace_rsl.json
-        trace_render_config.json
-        llm_video.mp4
-        aes_result.json
-```
+## Privacy hygiene
+
+Personal contact details and secret-like values in the uploaded source were replaced with generic placeholders where detected. Keep personal emails, access tokens, passwords, private keys, and machine-specific paths out of public commits.
